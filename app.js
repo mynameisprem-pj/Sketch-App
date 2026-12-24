@@ -538,8 +538,11 @@ const Trace = {
     this.sketchURL = dataURL;
     const img = new Image();
     img.onload = () => {
+      const firstSketch = !this.sketchImg;
       this.sketchImg = img;
       this._buildLayers(img);
+      /* Trace can open before the image has loaded; start() gave up then, so run it again */
+      if (firstSketch && currentScreen === 'trace') this.start();
     };
     img.src = dataURL;
   },
@@ -603,7 +606,7 @@ const Trace = {
     /* Reset layer toggle to Full each time trace opens */
     this.layerMode = 'full';
     document.querySelectorAll('.layer-btn').forEach(b => b.classList.remove('active'));
-    document.getElementById('layer-full').classList.add('active');
+    document.getElementById('layer-full')?.classList.add('active');
 
     document.getElementById('cam-error').classList.remove('show');
     await this.startCamera();

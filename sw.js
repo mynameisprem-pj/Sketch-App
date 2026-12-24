@@ -5,7 +5,7 @@
    On fetch:   serve from cache instantly; update in background.
 ═══════════════════════════════════════════════════════ */
 
-const CACHE_NAME = 'tracer-sketch-v1';
+const CACHE_NAME = 'tracer-sketch-v2';
 
 /* Every file the app needs to work offline */
 const FILES_TO_CACHE = [
